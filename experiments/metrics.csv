@@ -1,0 +1,9 @@
+﻿system,ndcg@5,precision@5,budget_hit,town_coverage,folk_retention,local_share,mean_price,flagged_share
+B0_price_only,0.8196,0.6,1.0,0.6,0.2,1.0,8.4,0.8
+B1_keyword_rule,0.7712,0.6,0.8,0.4,0.2,0.8,22.9,1.0
+B2_embedding_only,0.6839,0.6,0.6,0.4,0.2,1.0,29.7,1.0
+M_full,1.0,1.0,1.0,0.4,0.6,1.0,13.78,0.8
+M_minus_embedding,1.0,1.0,1.0,0.4,0.6,1.0,10.78,0.8
+M_minus_value,1.0,1.0,1.0,0.6,0.6,1.0,15.0,1.0
+M_minus_folk,0.8416,0.6,1.0,0.6,0.2,1.0,8.4,0.8
+M_minus_penalty,0.9031,0.8,1.0,0.6,0.4,1.0,11.28,0.8

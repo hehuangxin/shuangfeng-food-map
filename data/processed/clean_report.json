@@ -1,0 +1,24 @@
+{
+  "raw_records": 32,
+  "after_geo_and_hallucination_filter": 29,
+  "quarantined": 3,
+  "deduplicated_records": 27,
+  "duplicates_merged": 2,
+  "desensitized_phone_fields": 5,
+  "with_coordinates": 25,
+  "coord_precision_counts": {
+    "POI级": 8,
+    "乡镇级": 5,
+    "无点位": 2,
+    "村域/镇域近似": 8,
+    "门牌级近似": 4
+  },
+  "flagged_claims": {
+    "传说待考": 2,
+    "价格估算": 7,
+    "坐标近似": 16,
+    "推论需复核": 2,
+    "无坐标": 2,
+    "来源冲突已取区间": 2
+  }
+}

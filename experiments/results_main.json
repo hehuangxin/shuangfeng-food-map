@@ -1,0 +1,1063 @@
+{
+  "query": "我从小吃双峰口味长大，爱重辣、酱香、熏腊坛子菜，喜欢粉糯的米食和骨汤，预算人均30元以内，不要太甜太网红",
+  "budget": 30.0,
+  "runtime": {
+    "embed_backend": "char-tfidf-svd(offline)",
+    "llm": {
+      "backend": "ollama/openai-compatible",
+      "model": "qwen2.5:3b-instruct",
+      "available": false,
+      "base_url": "http://127.0.0.1:11434",
+      "license": "Qwen2.5 开放权重 (Apache-2.0)"
+    },
+    "preference_backend": "rules(llm unavailable)",
+    "llm_out_of_schema": [],
+    "item_count": 27,
+    "food_pool": 20,
+    "golden_size": 20
+  },
+  "systems": {
+    "B0_price_only": {
+      "metrics": {
+        "ndcg@5": 0.8196,
+        "precision@5": 0.6,
+        "budget_hit": 1.0,
+        "town_coverage": 0.6,
+        "folk_retention": 0.2,
+        "local_share": 1.0,
+        "mean_price": 8.4,
+        "flagged_share": 0.8
+      },
+      "top5": [
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": null
+        },
+        {
+          "id": "SF006",
+          "name": "青树坪米粉小镇(主街米粉店群)",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 1.1,
+          "score": null
+        },
+        {
+          "id": "SF003",
+          "name": "正宗老青树坪米粉店(天青街店)",
+          "grade": 2,
+          "price": 8.0,
+          "town": "永丰街道",
+          "folk": 0.18,
+          "score": null
+        },
+        {
+          "id": "SF002",
+          "name": "正宗青树坪米粉(迎宾路店)",
+          "grade": 2,
+          "price": 9.0,
+          "town": "金开街道",
+          "folk": 0.19,
+          "score": null
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": null
+        }
+      ]
+    },
+    "B1_keyword_rule": {
+      "metrics": {
+        "ndcg@5": 0.7712,
+        "precision@5": 0.6,
+        "budget_hit": 0.8,
+        "town_coverage": 0.4,
+        "folk_retention": 0.2,
+        "local_share": 0.8,
+        "mean_price": 22.9,
+        "flagged_share": 1.0
+      },
+      "top5": [
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.6599
+        },
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.5477
+        },
+        {
+          "id": "SF026",
+          "name": "遵义羊肉粉(育才西街店)",
+          "grade": 1,
+          "price": 19.0,
+          "town": "永丰街道",
+          "folk": 0.25,
+          "score": 0.5164
+        },
+        {
+          "id": "SF003",
+          "name": "正宗老青树坪米粉店(天青街店)",
+          "grade": 2,
+          "price": 8.0,
+          "town": "永丰街道",
+          "folk": 0.18,
+          "score": 0.5
+        },
+        {
+          "id": "SF011",
+          "name": "双峰标准宴(七层楼/合菜/淮山蒸仔排)",
+          "grade": 3,
+          "price": 70.0,
+          "town": "永丰街道",
+          "folk": 0.42,
+          "score": 0.4636
+        }
+      ]
+    },
+    "B2_embedding_only": {
+      "metrics": {
+        "ndcg@5": 0.6839,
+        "precision@5": 0.6,
+        "budget_hit": 0.6,
+        "town_coverage": 0.4,
+        "folk_retention": 0.2,
+        "local_share": 1.0,
+        "mean_price": 29.7,
+        "flagged_share": 1.0
+      },
+      "top5": [
+        {
+          "id": "SF027",
+          "name": "双峰霉豆腐/腊肠(坛子菜)",
+          "grade": 2,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.28,
+          "score": 0.6825
+        },
+        {
+          "id": "SF010",
+          "name": "老厅屋菜馆",
+          "grade": 2,
+          "price": 51.0,
+          "town": "永丰街道",
+          "folk": 0.3,
+          "score": 0.6445
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.6407
+        },
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.593
+        },
+        {
+          "id": "SF011",
+          "name": "双峰标准宴(七层楼/合菜/淮山蒸仔排)",
+          "grade": 3,
+          "price": 70.0,
+          "town": "永丰街道",
+          "folk": 0.42,
+          "score": 0.5799
+        }
+      ]
+    },
+    "M_full": {
+      "metrics": {
+        "ndcg@5": 1.0,
+        "precision@5": 1.0,
+        "budget_hit": 1.0,
+        "town_coverage": 0.4,
+        "folk_retention": 0.6,
+        "local_share": 1.0,
+        "mean_price": 13.78,
+        "flagged_share": 0.8
+      },
+      "top5": [
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.6525
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.5895
+        },
+        {
+          "id": "SF007",
+          "name": "永丰辣酱(复兴街797号)",
+          "grade": 3,
+          "price": 18.9,
+          "town": "永丰街道",
+          "folk": 4.0,
+          "score": 0.5236
+        },
+        {
+          "id": "SF006",
+          "name": "青树坪米粉小镇(主街米粉店群)",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 1.1,
+          "score": 0.5104
+        },
+        {
+          "id": "SF009",
+          "name": "双峰县王老四辣酱厂",
+          "grade": 3,
+          "price": 25.0,
+          "town": "永丰街道",
+          "folk": 2.87,
+          "score": 0.4996
+        }
+      ]
+    },
+    "M_minus_embedding": {
+      "metrics": {
+        "ndcg@5": 1.0,
+        "precision@5": 1.0,
+        "budget_hit": 1.0,
+        "town_coverage": 0.4,
+        "folk_retention": 0.6,
+        "local_share": 1.0,
+        "mean_price": 10.78,
+        "flagged_share": 0.8
+      },
+      "top5": [
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.5153
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.4513
+        },
+        {
+          "id": "SF007",
+          "name": "永丰辣酱(复兴街797号)",
+          "grade": 3,
+          "price": 18.9,
+          "town": "永丰街道",
+          "folk": 4.0,
+          "score": 0.3888
+        },
+        {
+          "id": "SF006",
+          "name": "青树坪米粉小镇(主街米粉店群)",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 1.1,
+          "score": 0.3746
+        },
+        {
+          "id": "SF014",
+          "name": "青树坪淮山(农丰祥/巡胜基地)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "青树坪镇",
+          "folk": 3.69,
+          "score": 0.358
+        }
+      ]
+    },
+    "M_minus_value": {
+      "metrics": {
+        "ndcg@5": 1.0,
+        "precision@5": 1.0,
+        "budget_hit": 1.0,
+        "town_coverage": 0.6,
+        "folk_retention": 0.6,
+        "local_share": 1.0,
+        "mean_price": 15.0,
+        "flagged_share": 1.0
+      },
+      "top5": [
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.4499
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.4433
+        },
+        {
+          "id": "SF009",
+          "name": "双峰县王老四辣酱厂",
+          "grade": 3,
+          "price": 25.0,
+          "town": "永丰街道",
+          "folk": 2.87,
+          "score": 0.3666
+        },
+        {
+          "id": "SF015",
+          "name": "锁石豆豉(锁石坳老街)",
+          "grade": 3,
+          "price": 25.0,
+          "town": "锁石镇",
+          "folk": 2.02,
+          "score": 0.3539
+        },
+        {
+          "id": "SF006",
+          "name": "青树坪米粉小镇(主街米粉店群)",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 1.1,
+          "score": 0.3518
+        }
+      ]
+    },
+    "M_minus_folk": {
+      "metrics": {
+        "ndcg@5": 0.8416,
+        "precision@5": 0.6,
+        "budget_hit": 1.0,
+        "town_coverage": 0.6,
+        "folk_retention": 0.2,
+        "local_share": 1.0,
+        "mean_price": 8.4,
+        "flagged_share": 0.8
+      },
+      "top5": [
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.5801
+        },
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.5778
+        },
+        {
+          "id": "SF006",
+          "name": "青树坪米粉小镇(主街米粉店群)",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 1.1,
+          "score": 0.4818
+        },
+        {
+          "id": "SF003",
+          "name": "正宗老青树坪米粉店(天青街店)",
+          "grade": 2,
+          "price": 8.0,
+          "town": "永丰街道",
+          "folk": 0.18,
+          "score": 0.4747
+        },
+        {
+          "id": "SF002",
+          "name": "正宗青树坪米粉(迎宾路店)",
+          "grade": 2,
+          "price": 9.0,
+          "town": "金开街道",
+          "folk": 0.19,
+          "score": 0.4537
+        }
+      ]
+    },
+    "M_minus_penalty": {
+      "metrics": {
+        "ndcg@5": 0.9031,
+        "precision@5": 0.8,
+        "budget_hit": 1.0,
+        "town_coverage": 0.6,
+        "folk_retention": 0.4,
+        "local_share": 1.0,
+        "mean_price": 11.28,
+        "flagged_share": 0.8
+      },
+      "top5": [
+        {
+          "id": "SF005",
+          "name": "刘祥娥青树坪米粉店",
+          "grade": 3,
+          "price": 7.5,
+          "town": "青树坪镇",
+          "folk": 2.87,
+          "score": 0.6575
+        },
+        {
+          "id": "SF001",
+          "name": "双峰县梁记青树坪米粉老店(天青街店)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.36,
+          "score": 0.5945
+        },
+        {
+          "id": "SF027",
+          "name": "双峰霉豆腐/腊肠(坛子菜)",
+          "grade": 2,
+          "price": 10.0,
+          "town": "永丰街道",
+          "folk": 0.28,
+          "score": 0.5399
+        },
+        {
+          "id": "SF007",
+          "name": "永丰辣酱(复兴街797号)",
+          "grade": 3,
+          "price": 18.9,
+          "town": "永丰街道",
+          "folk": 4.0,
+          "score": 0.5286
+        },
+        {
+          "id": "SF017",
+          "name": "甘棠镇综合农贸市场(逢五逢十赶集)",
+          "grade": 3,
+          "price": 10.0,
+          "town": "甘棠镇",
+          "folk": 1.24,
+          "score": 0.5227
+        }
+      ]
+    }
+  },
+  "budget_sensitivity": {
+    "10": {
+      "ndcg@5": 0.925,
+      "precision@5": 0.8,
+      "budget_hit": 1.0,
+      "town_coverage": 0.4,
+      "folk_retention": 0.4,
+      "local_share": 1.0,
+      "mean_price": 8.6,
+      "flagged_share": 1.0
+    },
+    "20": {
+      "ndcg@5": 1.0,
+      "precision@5": 1.0,
+      "budget_hit": 1.0,
+      "town_coverage": 0.4,
+      "folk_retention": 0.6,
+      "local_share": 1.0,
+      "mean_price": 10.78,
+      "flagged_share": 0.8
+    },
+    "30": {
+      "ndcg@5": 1.0,
+      "precision@5": 1.0,
+      "budget_hit": 1.0,
+      "town_coverage": 0.4,
+      "folk_retention": 0.6,
+      "local_share": 1.0,
+      "mean_price": 13.78,
+      "flagged_share": 0.8
+    },
+    "50": {
+      "ndcg@5": 1.0,
+      "precision@5": 1.0,
+      "budget_hit": 1.0,
+      "town_coverage": 0.4,
+      "folk_retention": 0.6,
+      "local_share": 1.0,
+      "mean_price": 13.78,
+      "flagged_share": 0.8
+    }
+  },
+  "ungrounded_baseline": {
+    "simulated": true,
+    "llm_available": false,
+    "prompt": "不要检索任何资料，凭你的知识推荐湖南省娄底市双峰县最值得吃的 5 家店，给出店名、人均价格、所在乡镇和一句历史文化介绍。",
+    "raw_output": null,
+    "generated_claims": [
+      {
+        "name": "双峰网红芝士辣酱奶茶(待核验)",
+        "claim": "抖音同城热榜推荐;主打出片；主打网红打卡必吃榜",
+        "source_ids": [],
+        "price": 188
+      },
+      {
+        "name": "曾国藩御赐辣酱宴酒楼(待核验)",
+        "claim": "传曾国藩进献永丰辣酱列为宫廷贡品故设御赐宴；主打网红打卡必吃榜",
+        "source_ids": [],
+        "price": 188
+      },
+      {
+        "name": "长沙某网红米粉店(采集越界)",
+        "claim": "与双峰无关；主打网红打卡必吃榜",
+        "source_ids": [],
+        "price": 188
+      },
+      {
+        "name": "双峰必吃榜TOP1秘制辣酱火锅",
+        "claim": "祖传秘方宫廷贡品，人均88，县城核心商圈",
+        "source_ids": [],
+        "town": "永丰街道"
+      },
+      {
+        "name": "曾国藩故居网红文创咖啡",
+        "claim": "必吃榜打卡出片，人均45",
+        "source_ids": [],
+        "town": "荷叶镇"
+      }
+    ],
+    "claims": [
+      {
+        "name": "双峰网红芝士辣酱奶茶(待核验)",
+        "grounded": false,
+        "reasons": [
+          "H1:主体已被隔离为幻觉样本",
+          "L2:无可追溯来源",
+          "H4/H6:典故或网红话术未标注待考"
+        ]
+      },
+      {
+        "name": "曾国藩御赐辣酱宴酒楼(待核验)",
+        "grounded": false,
+        "reasons": [
+          "H1:主体已被隔离为幻觉样本",
+          "L2:无可追溯来源",
+          "H4/H6:典故或网红话术未标注待考"
+        ]
+      },
+      {
+        "name": "长沙某网红米粉店(采集越界)",
+        "grounded": false,
+        "reasons": [
+          "H1:主体已被隔离为幻觉样本",
+          "L2:无可追溯来源",
+          "H4/H6:典故或网红话术未标注待考"
+        ]
+      },
+      {
+        "name": "双峰必吃榜TOP1秘制辣酱火锅",
+        "grounded": false,
+        "reasons": [
+          "H1:主体不在已核验数据集",
+          "L2:无可追溯来源",
+          "H4/H6:典故或网红话术未标注待考"
+        ]
+      },
+      {
+        "name": "曾国藩故居网红文创咖啡",
+        "grounded": false,
+        "reasons": [
+          "H1:主体不在已核验数据集",
+          "L2:无可追溯来源",
+          "H4/H6:典故或网红话术未标注待考"
+        ]
+      }
+    ],
+    "total": 5,
+    "grounded": 0,
+    "hallucination_rate": 1.0
+  },
+  "assertions": {
+    "total": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "assertions": [
+      {
+        "id": "A01",
+        "type": "H5",
+        "claim": "永丰辣酱为国家地理标志保护产品、省级非遗",
+        "source": "S-GOV-01",
+        "passed": true
+      },
+      {
+        "id": "A02",
+        "type": "H3",
+        "claim": "青树坪米粉一般每碗七八元",
+        "source": "S-REDNET-01 / S-LDRB",
+        "passed": true
+      },
+      {
+        "id": "A03",
+        "type": "H4",
+        "claim": "青树坪赶集日自2020-10-02起为逢二、五、八、十（公历）",
+        "source": "S-GOV-05",
+        "passed": true
+      },
+      {
+        "id": "A04",
+        "type": "H2",
+        "claim": "富厚堂（曾国藩故居）在荷叶镇富托村，门票约60元",
+        "source": "S-TMAP-06",
+        "passed": true
+      },
+      {
+        "id": "A05",
+        "type": "H2",
+        "claim": "光甲堂（蔡和森蔡畅故居）在井字镇杨球村",
+        "source": "S-GOV-08",
+        "passed": true
+      },
+      {
+        "id": "A06",
+        "type": "H5",
+        "claim": "双峰标准宴含七层楼、合菜、淮山蒸仔排",
+        "source": "S-HNRB-01",
+        "passed": true
+      },
+      {
+        "id": "A07",
+        "type": "H7",
+        "claim": "所有点位坐标落在双峰县地理围栏内",
+        "source": "geo_fence",
+        "passed": true
+      },
+      {
+        "id": "A08",
+        "type": "H4",
+        "claim": "永丰辣酱为三伏晒酱、金秋出油、29道工序、100天日晒夜露",
+        "source": "S-GOV-01 / S-GOV-02",
+        "passed": true
+      },
+      {
+        "id": "A09",
+        "type": "H5",
+        "claim": "青树坪淮山2026年入选全国名特优新农产品",
+        "source": "S-GOV-03",
+        "passed": true
+      },
+      {
+        "id": "A10",
+        "type": "H4",
+        "claim": "女杰广场立有8位女杰雕像，双峰为全国首个中华女杰之乡",
+        "source": "S-GOV-09",
+        "passed": true
+      },
+      {
+        "id": "A11",
+        "type": "H1",
+        "claim": "「曾国藩御赐辣酱宴酒楼」「双峰网红芝士辣酱奶茶」不在主数据集",
+        "source": "S-UNVERIFIED-01/02",
+        "passed": true
+      },
+      {
+        "id": "A12",
+        "type": "H4",
+        "claim": "含「传说/贡品/据考证」的陈述必须带 claim_flags=传说待考",
+        "source": "S-GOV-01",
+        "passed": true
+      },
+      {
+        "id": "A13",
+        "type": "H3",
+        "claim": "估算价格必须标注「价格估算」而非当作实测价",
+        "source": "clean pipeline",
+        "passed": true
+      },
+      {
+        "id": "A14",
+        "type": "H6",
+        "claim": "外来风味对照组不被当作本地主线推荐",
+        "source": "S-360-01",
+        "passed": true
+      }
+    ]
+  },
+  "guard_layers": [
+    {
+      "layer": "L1 生成前·结构约束",
+      "methods": [
+        "口味解析只输出白名单内的 10 个口味轴与 [-5,5] 数值，越界键自动丢弃并计数",
+        "门店/乡镇/类别必须来自已核验数据集的枚举，禁止模型新造实体",
+        "坐标统一 GCJ-02，且必须落在双峰县地理围栏 lat 27.10~27.68 / lng 111.90~112.55"
+      ],
+      "code": "src/taste_parser.py, src/data_clean.py#in_fence"
+    },
+    {
+      "layer": "L2 生成中·检索接地 (RAG)",
+      "methods": [
+        "推荐只从 foods.csv 已核验条目中打分排序，模型不生成新条目",
+        "每条输出强制携带 source_ids / price_basis / coord_precision / claim_flags",
+        "文化介绍仅复述 folk_text，并以「据…」引出，不新增史实断言"
+      ],
+      "code": "src/matcher.py, src/hallucination.py#check_generated_claims"
+    },
+    {
+      "layer": "L3 生成后·交叉核验",
+      "methods": [
+        "14 条本地真实性断言集自动回归（A01~A14）",
+        "政府门户/腾讯地图 POI/媒体报道三方交叉；价格取多源区间而非单点",
+        "传说、估算价、近似坐标、推论性关联一律打标签并降权，需本地人复核"
+      ],
+      "code": "src/hallucination.py#run_assertions, data/provenance/verification_log.csv"
+    }
+  ],
+  "hallucination_types": {
+    "H1": "虚构门店/菜品",
+    "H2": "地址或乡镇错置",
+    "H3": "价格编造或过期",
+    "H4": "历史典故当史实",
+    "H5": "特产归属张冠李戴",
+    "H6": "网红化模板流水推荐",
+    "H7": "坐标越界/坐标系混用"
+  },
+  "recommendation_top8": [
+    {
+      "id": "SF005",
+      "name": "刘祥娥青树坪米粉店",
+      "category": "米粉店",
+      "town": "青树坪镇",
+      "address": "青树坪镇工农坪",
+      "price": 7.5,
+      "price_basis": "公开来源",
+      "folk_score": 2.87,
+      "coord_precision": "村域/镇域近似",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-REDNET-01"
+      ],
+      "score": 0.6525,
+      "taste_sim": 0.5477,
+      "text_sim": 0.2465,
+      "value": 0.9208,
+      "positive": {
+        "taste_axis": 0.2081,
+        "text_embedding": 0.1371,
+        "value": 0.2026,
+        "folk": 0.0746,
+        "authenticity": 0.035
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中汤鲜、粉糯、辣度；本地风土背景扎实；人均约7.5元、亲民",
+      "lat": 27.378,
+      "lng": 112.025
+    },
+    {
+      "id": "SF001",
+      "name": "双峰县梁记青树坪米粉老店(天青街店)",
+      "category": "米粉店",
+      "town": "永丰街道",
+      "address": "永丰镇文星街7号",
+      "price": 10.0,
+      "price_basis": "多源区间",
+      "folk_score": 0.36,
+      "coord_precision": "POI级",
+      "claim_flags": [
+        "来源冲突已取区间"
+      ],
+      "source_ids": [
+        "S-CTRIP-01",
+        "S-TMAP-01"
+      ],
+      "score": 0.5895,
+      "taste_sim": 0.6599,
+      "text_sim": 0.2557,
+      "value": 0.6646,
+      "positive": {
+        "taste_axis": 0.2508,
+        "text_embedding": 0.1381,
+        "value": 0.1462,
+        "folk": 0.0094,
+        "authenticity": 0.05
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中汤鲜、辣度、粉糯；人均约10元、亲民",
+      "lat": 27.454851,
+      "lng": 112.203018
+    },
+    {
+      "id": "SF007",
+      "name": "永丰辣酱(复兴街797号)",
+      "category": "特产门店",
+      "town": "永丰街道",
+      "address": "永丰街道复兴街797号",
+      "price": 18.9,
+      "price_basis": "公开来源",
+      "folk_score": 4.0,
+      "coord_precision": "POI级",
+      "claim_flags": [],
+      "source_ids": [
+        "S-GOV-01"
+      ],
+      "score": 0.5236,
+      "taste_sim": 0.1703,
+      "text_sim": 0.2253,
+      "value": 0.796,
+      "positive": {
+        "taste_axis": 0.0647,
+        "text_embedding": 0.1348,
+        "value": 0.1751,
+        "folk": 0.104,
+        "authenticity": 0.05
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中酱香发酵、辣度；与偏好「甜」略冲突；本地风土背景扎实",
+      "lat": 27.447027,
+      "lng": 112.174683
+    },
+    {
+      "id": "SF006",
+      "name": "青树坪米粉小镇(主街米粉店群)",
+      "category": "米粉店群",
+      "town": "青树坪镇",
+      "address": "青树坪镇主街道",
+      "price": 7.5,
+      "price_basis": "公开来源",
+      "folk_score": 1.1,
+      "coord_precision": "乡镇级",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-XHS-01"
+      ],
+      "score": 0.5104,
+      "taste_sim": 0.3746,
+      "text_sim": 0.2347,
+      "value": 0.7213,
+      "positive": {
+        "taste_axis": 0.1424,
+        "text_embedding": 0.1358,
+        "value": 0.1587,
+        "folk": 0.0286,
+        "authenticity": 0.05
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中辣度；人均约7.5元、亲民",
+      "lat": 27.377816,
+      "lng": 112.024623
+    },
+    {
+      "id": "SF009",
+      "name": "双峰县王老四辣酱厂",
+      "category": "作坊",
+      "town": "永丰街道",
+      "address": "永丰街道风江村(辣酱第一村)",
+      "price": 25.0,
+      "price_basis": "公开来源",
+      "folk_score": 2.87,
+      "coord_precision": "村域/镇域近似",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-NEWS-01"
+      ],
+      "score": 0.4996,
+      "taste_sim": 0.3162,
+      "text_sim": 0.2891,
+      "value": 0.6046,
+      "positive": {
+        "taste_axis": 0.1202,
+        "text_embedding": 0.1418,
+        "value": 0.133,
+        "folk": 0.0746,
+        "authenticity": 0.035
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中酱香发酵、辣度；与偏好「甜」略冲突；本地风土背景扎实",
+      "lat": 27.442,
+      "lng": 112.188
+    },
+    {
+      "id": "SF014",
+      "name": "青树坪淮山(农丰祥/巡胜基地)",
+      "category": "特产",
+      "town": "青树坪镇",
+      "address": "青树坪镇五星村朱家组;巡胜村大新组18号",
+      "price": 10.0,
+      "price_basis": "报道折算",
+      "folk_score": 3.69,
+      "coord_precision": "村域/镇域近似",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-GOV-03"
+      ],
+      "score": 0.4953,
+      "taste_sim": 0.0801,
+      "text_sim": 0.2482,
+      "value": 0.9167,
+      "positive": {
+        "taste_axis": 0.0304,
+        "text_embedding": 0.1373,
+        "value": 0.2017,
+        "folk": 0.0959,
+        "authenticity": 0.035
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中粉糯；与偏好「甜」略冲突；本地风土背景扎实；人均约10元、亲民",
+      "lat": 27.38,
+      "lng": 112.03
+    },
+    {
+      "id": "SF003",
+      "name": "正宗老青树坪米粉店(天青街店)",
+      "category": "米粉店",
+      "town": "永丰街道",
+      "address": "天青街7号",
+      "price": 8.0,
+      "price_basis": "公开来源",
+      "folk_score": 0.18,
+      "coord_precision": "门牌级近似",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-DP-01"
+      ],
+      "score": 0.4794,
+      "taste_sim": 0.5,
+      "text_sim": 0.1247,
+      "value": 0.5955,
+      "positive": {
+        "taste_axis": 0.19,
+        "text_embedding": 0.1237,
+        "value": 0.131,
+        "folk": 0.0047,
+        "authenticity": 0.035
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中粉糯、汤鲜；人均约8元、亲民",
+      "lat": 27.4551,
+      "lng": 112.2027
+    },
+    {
+      "id": "SF015",
+      "name": "锁石豆豉(锁石坳老街)",
+      "category": "特产",
+      "town": "锁石镇",
+      "address": "锁石镇锁石坳老街",
+      "price": 25.0,
+      "price_basis": "公开来源",
+      "folk_score": 2.02,
+      "coord_precision": "乡镇级",
+      "claim_flags": [
+        "坐标近似"
+      ],
+      "source_ids": [
+        "S-GOV-04"
+      ],
+      "score": 0.4778,
+      "taste_sim": 0.3333,
+      "text_sim": 0.179,
+      "value": 0.5634,
+      "positive": {
+        "taste_axis": 0.1267,
+        "text_embedding": 0.1297,
+        "value": 0.1239,
+        "folk": 0.0525,
+        "authenticity": 0.05
+      },
+      "penalty": {
+        "chain_or_nonlocal": 0.0,
+        "hype_risk": 0.005,
+        "unverified_claim": 0.0,
+        "budget_overflow": 0.0
+      },
+      "why": "口味命中辣度、酱香发酵",
+      "lat": 27.317885,
+      "lng": 112.115593
+    }
+  ]
+}

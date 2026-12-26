@@ -1,0 +1,4 @@
+﻿raw_id,collected_at,name,address_text,price_text,phone,taste_text,folk_text,town,lat_lng_text,category,source_url,source_id,collector_note,quarantine_reason
+R028,2026-12-24,双峰网红芝士辣酱奶茶(待核验),县城某商场,29元,,芝士奶盖;辣酱风味;打卡拍照;高糖,抖音同城热榜推荐;主打出片,永丰街道,,疑似幻觉,https://example.invalid/,S-UNVERIFIED-01,采集自模型自由生成结果;无任何一手来源;判定为幻觉样本并隔离,无一手来源支撑的模型生成样本
+R029,2026-12-24,曾国藩御赐辣酱宴酒楼(待核验),荷叶镇富厚堂景区内,人均188元,,御膳辣酱;宫廷菜;高端宴请,传曾国藩进献永丰辣酱列为宫廷贡品故设御赐宴,荷叶镇,"27.409205,112.459770",疑似幻觉,https://example.invalid/,S-UNVERIFIED-02,贡品属地方传说非史实;该门店无来源;判定为幻觉样本并隔离,无一手来源支撑的模型生成样本
+R030,2026-12-24,长沙某网红米粉店(采集越界),长沙市五一广场,人均45元,,网红米粉;排队打卡,与双峰无关,长沙市,"28.190000,112.930000",越界样本,https://example.invalid/,S-UNVERIFIED-03,坐标超出双峰县地理围栏;应被地理校验剔除,坐标超出双峰县地理围栏

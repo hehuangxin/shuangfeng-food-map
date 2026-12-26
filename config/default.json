@@ -1,0 +1,61 @@
+{
+  "project": "shuangfeng-food-map",
+  "hometown": "湖南省娄底市双峰县",
+  "coord_system": "GCJ-02",
+  "geo_fence": {"lat_min": 27.10, "lat_max": 27.68, "lng_min": 111.90, "lng_max": 112.55},
+  "taste_axes": [
+    "spicy", "salty", "sweet", "sour", "smoked", "starchy", "light", "rich", "sauce", "soup"
+  ],
+  "taste_axis_labels": {
+    "spicy": "辣度", "salty": "咸鲜", "sweet": "甜", "sour": "酸",
+    "smoked": "熏腊", "starchy": "粉糯", "light": "清爽", "rich": "油润厚重",
+    "sauce": "酱香发酵", "soup": "汤鲜"
+  },
+  "axis_keywords": {
+    "spicy": ["辣", "红油", "剁椒", "辣椒", "香辣", "鲜辣", "呛", "麻辣", "多放辣"],
+    "salty": ["咸", "鲜香", "咸鲜", "下饭", "开胃", "生津", "腊", "豆豉", "味鲜", "香浓"],
+    "sweet": ["甜", "绵甜", "清甜", "粉甜", "蜜枣", "米糖", "糖油"],
+    "sour": ["酸", "泡", "浸", "腌", "柞菜", "酸菜", "腐乳"],
+    "smoked": ["熏", "腊", "火焙", "薰烘", "烟", "坛子", "风干"],
+    "starchy": ["粉", "糯", "粘", "软", "绵", "粑", "糕", "豆腐", "淮山", "米"],
+    "light": ["清", "淡", "爽", "清新", "寡油", "多汤", "不腻", "汤清"],
+    "rich": ["油", "肥", "厚", "醇", "浓郁", "扣肉", "膀头", "重油", "层层叠垒"],
+    "sauce": ["酱", "发酵", "晒", "豉", "腐乳", "酱园", "酱香", "29道工序"],
+    "soup": ["汤", "高汤", "筒子骨", "母鸡", "熬", "鲜味", "多汤"]
+  },
+  "preference_synonyms": {
+    "spicy": ["辣", "重辣", "变态辣", "能吃辣", "无辣不欢", "香辣", "红油", "微辣", "不吃辣"],
+    "salty": ["咸", "咸鲜", "重口", "下饭", "够味", "口重", "清淡少盐"],
+    "sweet": ["甜", "甜口", "绵甜", "不爱甜", "不喜甜", "低糖"],
+    "sour": ["酸", "酸口", "开胃酸", "泡菜", "酸菜", "不爱酸"],
+    "smoked": ["熏", "腊味", "烟熏", "腊肉", "火焙", "坛子菜", "腊肠"],
+    "starchy": ["粉", "糯", "软糯", "粉糯", "粑粑", "糕点", "淮山", "米食"],
+    "light": ["清爽", "清淡", "不油", "少油", "不腻", "多汤", "养生"],
+    "rich": ["油润", "厚重", "肥肉", "扣肉", "扎实", "管饱", "大鱼大肉"],
+    "sauce": ["酱香", "发酵", "辣酱", "豆豉", "腐乳", "酱园", "古法"],
+    "soup": ["汤", "高汤", "喝汤", "汤鲜", "嗦粉", "骨汤"]
+  },
+  "negation_tokens": ["不", "别", "少", "忌", "避免", "讨厌", "不爱", "不吃", "无", "拒绝", "不要"],
+  "weights": {
+    "taste_axis": 0.38,
+    "text_embedding": 0.22,
+    "value": 0.22,
+    "folk": 0.13,
+    "authenticity": 0.05
+  },
+  "penalties": {
+    "chain_or_nonlocal": 0.18,
+    "hype_risk": 0.10,
+    "unverified_claim": 0.12,
+    "budget_overflow": 0.30
+  },
+  "default_budget": 30,
+  "default_topk": 8,
+  "embed_model": "BAAI/bge-small-zh-v1.5",
+  "embed_fallback": "char-tfidf-svd",
+  "embed_dim": 128,
+  "llm_model": "qwen2.5:3b-instruct",
+  "llm_base_url": "http://127.0.0.1:11434",
+  "llm_timeout": 6,
+  "random_seed": 20261226
+}

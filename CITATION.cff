@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this dataset, code or report, please cite it as below."
+title: "双峰县家乡美食地图：基于开源大模型与向量嵌入的个性化口味匹配与本地真实性评估"
+type: dataset
+authors:
+  - name: "shuangfeng-food-map contributors"
+year: 2026
+version: 0.1.0
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/your-account/shuangfeng-food-map"
+abstract: >-
+  面向湖南省娄底市双峰县的县域美食推荐开源项目：包含清洗核验脱敏后的 27 条美食/特产/集市/文化地标数据集，
+  基于 Qwen2.5 与 BGE（含离线降级后端）的口味向量匹配与性价比打分、腾讯地图 GL JS 可视化美食地图与三条游览路线、
+  对照实验与消融报告、14 条本地真实性断言及大模型幻觉三层校验方案。
+keywords:
+  - 推荐系统
+  - 向量嵌入
+  - 开源大模型
+  - 检索增强生成
+  - 幻觉检测
+  - 美食地图
+  - 双峰县

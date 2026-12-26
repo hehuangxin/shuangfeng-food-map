@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双峰县 · 家乡美食地图 | 开源大模型 + 向量嵌入</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --paper:#fbf8f2; --card:#ffffff; --ink:#2c2620; --muted:#7a7066;
+    --line:#e8e0d4; --chili:#c0392b; --chili-soft:#f6e3de; --gold:#c8912f;
+    --green:#4b7a5a; --blue:#3f6a8f; --shadow:0 2px 14px rgba(70,55,35,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+  .app{display:flex;flex-direction:column;height:100vh;min-height:640px}
+  header{padding:14px 22px;border-bottom:1px solid var(--line);background:var(--card);
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;flex:none}
+  h1{font-size:19px;margin:0;letter-spacing:.5px}
+  h1 small{font-weight:400;color:var(--muted);font-size:12px;margin-left:10px;letter-spacing:0}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .badge{font-size:11px;padding:3px 9px;border:1px solid var(--line);border-radius:20px;color:var(--muted);background:var(--paper)}
+  .badge.hot{background:var(--chili-soft);border-color:#eec9c1;color:var(--chili)}
+  .main{flex:1;display:grid;grid-template-columns:300px minmax(360px,1fr) 330px;gap:0;min-height:0}
+  aside{overflow:auto;background:var(--card);padding:16px}
+  .left{border-right:1px solid var(--line)}
+  .right{border-left:1px solid var(--line)}
+  .center{position:relative;background:#eef1ea;min-width:0}
+  #map{width:100%;height:100%;min-height:480px}
+  #schematic{position:absolute;inset:0;display:none;background:
+     radial-gradient(circle at 22% 30%,#e7eee0 0,transparent 45%),
+     radial-gradient(circle at 78% 72%,#e8ece0 0,transparent 42%),#f2f3ec}
+  #schematic svg{width:100%;height:100%}
+  .map-note{position:absolute;left:12px;bottom:12px;z-index:9;background:rgba(255,255,255,.94);
+    border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px;color:var(--muted);
+    box-shadow:var(--shadow);max-width:62%}
+  h2{font-size:13px;margin:0 0 10px;color:var(--chili);letter-spacing:1px;
+     border-left:3px solid var(--chili);padding-left:8px}
+  h3{font-size:13px;margin:16px 0 8px}
+  p{font-size:12px;line-height:1.75;color:var(--muted);margin:0 0 10px}
+  .sect{margin-bottom:22px}
+  .axis{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:11px}
+  .axis label{width:56px;color:var(--muted);flex:none}
+  .axis input[type=range]{flex:1;accent-color:var(--chili);height:14px}
+  .axis .v{width:22px;text-align:right;font-variant-numeric:tabular-nums;color:var(--chili)}
+  .row{display:flex;gap:8px;align-items:center;margin:8px 0}
+  .row input[type=number],.row select{width:92px;padding:5px 7px;border:1px solid var(--line);
+    border-radius:6px;background:var(--paper);font-size:12px;color:var(--ink)}
+  button{cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    border-radius:7px;padding:6px 11px;font-size:12px;transition:.15s}
+  button:hover{border-color:var(--chili);color:var(--chili)}
+  button.primary{background:var(--chili);color:#fff;border-color:var(--chili)}
+  button.primary:hover{background:#a93226;color:#fff}
+  button.on{background:var(--chili-soft);border-color:#e8b9b0;color:var(--chili)}
+  .route-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .reco{list-style:none;padding:0;margin:8px 0 0}
+  .reco li{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:7px;
+    cursor:pointer;background:var(--card);transition:.15s}
+  .reco li:hover{border-color:var(--chili);background:#fffaf8}
+  .reco .rk{display:inline-block;width:19px;height:19px;line-height:19px;text-align:center;
+    border-radius:5px;background:var(--chili);color:#fff;font-size:10px;margin-right:7px}
+  .reco .nm{font-size:12px;font-weight:600}
+  .reco .meta{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+  .reco .sc{float:right;font-size:11px;color:var(--chili);font-variant-numeric:tabular-nums}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .detail .ttl{font-size:16px;font-weight:700;margin:2px 0 6px}
+  .kv{display:grid;grid-template-columns:64px 1fr;gap:5px 8px;font-size:11.5px;line-height:1.65;margin:10px 0}
+  .kv b{color:var(--muted);font-weight:400}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  .tag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+  .tag.warn{background:#fff4e2;border-color:#f0d7a6;color:#8a6520}
+  .tag.ok{background:#eaf3ec;border-color:#c9e0cf;color:var(--green)}
+  .culture{border-left:2px solid var(--gold);padding:2px 0 2px 11px;margin-bottom:14px}
+  .culture h4{margin:0 0 5px;font-size:12.5px;color:var(--ink)}
+  .culture p{font-size:11.5px;margin:0}
+  .tabbar{display:flex;gap:6px;margin-bottom:12px}
+  .mini{font-size:11px;color:var(--muted);line-height:1.7}
+  .stat{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .stat b{color:var(--chili)}
+  footer{flex:none;padding:8px 22px;border-top:1px solid var(--line);background:var(--card);
+    font-size:10.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+  @media(max-width:1100px){.main{grid-template-columns:260px 1fr}.right{display:none}}
+  @media(max-width:760px){.main{display:block;overflow:auto}.left{border-right:0;border-bottom:1px solid var(--line)}
+    .center{height:420px}.app{height:auto}}
+</style>
+<!-- 1. 加载 SDK 之前配置代理（密钥代理模式，前端不出现任何 key） -->
+<script type="text/javascript">
+  window._TMapSecurityConfig = {
+    serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+  };
+</script>
+<!-- 2. 官方 CDN，URL 不带 key -->
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>双峰县 · 家乡美食地图<small>湖南省娄底市 · 开源大模型 + 向量嵌入的个性化口味匹配</small></h1>
+    <div class="badges">
+      <span class="badge hot">GCJ-02 · 腾讯地图</span>
+      <span class="badge" id="badgeCount">— 个点位</span>
+      <span class="badge" id="badgeBackend">—</span>
+      <span class="badge">已核验 / 已脱敏</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="left">
+      <div class="sect">
+        <h2>我的口味偏好</h2>
+        <p>拖动口味轴，浏览器内实时重排（轻量打分：口味轴 + 性价比 + 风土 + 约束；语义嵌入项由 CLI 完整模型计算）。</p>
+        <div id="axes"></div>
+        <div class="row"><span style="font-size:12px">人均预算</span>
+          <input type="number" id="budget" value="30" min="5" max="200" step="5"><span style="font-size:11px;color:var(--muted)">元</span>
+          <button class="primary" id="rerank">重新推荐</button>
+        </div>
+      </div>
+
+      <div class="sect">
+        <h2>高性价比 · 合口味推荐</h2>
+        <ol class="reco" id="reco"></ol>
+      </div>
+
+      <div class="sect">
+        <h2>游览路线</h2>
+        <div class="route-btns" id="routes"></div>
+        <p id="routeDesc" style="margin-top:9px"></p>
+      </div>
+
+      <div class="sect">
+        <h2>点位图例</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="sect">
+        <h2>实验快照</h2>
+        <div id="stats"></div>
+      </div>
+    </aside>
+
+    <section class="center">
+      <div id="map"></div>
+      <div id="schematic"></div>
+      <div class="map-note" id="mapNote">底图：腾讯地图 GL JS（GCJ-02）。点位坐标精度与待考标记见右侧详情。</div>
+    </section>
+
+    <aside class="right">
+      <div class="tabbar">
+        <button class="on" id="tabDetail">点位详情</button>
+        <button id="tabCulture">美食文化</button>
+      </div>
+      <div id="panelDetail" class="detail"></div>
+      <div id="panelCulture" style="display:none"></div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>数据来源：双峰县人民政府门户、腾讯地图 POI、新华社、湖南日报、红网、娄底日报、娄底市商务局等（见 docs/REFERENCES.md）</span>
+    <span>门店电话等个人联系方式已脱敏删除；价格为公开信息/估算，以到店为准</span>
+  </footer>
+</div>
+
+<script>
+/*__DATA__*/
+
+const COLORS = {
+  "米粉店":"#c0392b","米粉店群":"#c0392b","特产门店":"#c8912f","作坊":"#c8912f",
+  "特产":"#c8912f","小吃/特产":"#c8912f","湘菜馆":"#a05a2c","宴席民俗":"#a05a2c",
+  "集市":"#4b7a5a","文化地标":"#3f6a8f","行业协会":"#3f6a8f","外来对照":"#8a8a8a"
+};
+const AXES = DATA.axes, LABELS = DATA.axisLabels;
+const items = DATA.items, routes = DATA.routes, culture = DATA.culture;
+const byId = Object.fromEntries(items.map(x=>[x.id,x]));
+const W = DATA.weights, PEN = DATA.penalties;
+let activeRoute = null, mapObj = null, markerLayer = null, lineLayer = null, infoWin = null;
+let pref = {...DATA.defaultAxes};
+
+/* ---------------- 口味轴滑块 ---------------- */
+document.getElementById('axes').innerHTML = AXES.map(a=>`
+  <div class="axis"><label>${LABELS[a]}</label>
+  <input type="range" min="-5" max="5" step="1" value="${pref[a]}" data-a="${a}">
+  <span class="v" id="v_${a}">${pref[a]}</span></div>`).join('');
+document.querySelectorAll('#axes input').forEach(el=>el.addEventListener('input',e=>{
+  pref[e.target.dataset.a] = +e.target.value;
+  document.getElementById('v_'+e.target.dataset.a).textContent = e.target.value;
+}));
+
+/* ---------------- 浏览器轻量打分 ---------------- */
+function itemVec(x){return AXES.map(a=>x['taste_'+a]);}
+function cos01(a,b){let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}
+  return Math.max(0,d/(Math.sqrt(na)*Math.sqrt(nb)||1));}
+function score(x,budget){
+  const pv=AXES.map(a=>pref[a]);
+  const taste=cos01(pv,itemVec(x));
+  const price=x.price||DATA.median;
+  const afford=Math.max(0,Math.min(1,1-Math.max(0,price-budget)/Math.max(budget,1)));
+  const cheap=Math.max(0,Math.min(1,1-price/Math.max(DATA.median*3,1)));
+  const inten=itemVec(x).reduce((s,v)=>s+v,0)/AXES.length/5;
+  const dens=(0.5*inten+0.5*x.folk/5)/(1+price/20);
+  const value=0.35*afford+0.25*cheap+0.40*Math.max(0,Math.min(1,dens/DATA.maxDensity));
+  const flagged=x.flags.filter(f=>["传说待考","价格估算","推论需复核","无坐标","价格缺失"].includes(f)).length;
+  const pos=W.taste_axis*taste + W.value*value + W.folk*Math.min(1,x.folk/5) + W.authenticity*x.auth;
+  const neg=PEN.chain_or_nonlocal*x.chain + PEN.hype_risk*x.hype
+          + PEN.unverified_claim*Math.min(1,flagged/2) + PEN.budget_overflow*(price>budget?1:0);
+  return Math.max(0,Math.min(1,pos-neg));
+}
+function renderReco(){
+  const budget=+document.getElementById('budget').value||30;
+  const food=items.filter(x=>x.is_food===1).map(x=>({...x,_s:score(x,budget)}))
+                  .sort((a,b)=>b._s-a._s).slice(0,8);
+  document.getElementById('reco').innerHTML=food.map((x,i)=>`
+    <li data-id="${x.id}"><span class="sc">${x._s.toFixed(3)}</span>
+      <span class="rk">${i+1}</span><span class="nm">${x.name}</span>
+      <div class="meta">${x.town} · 人均 ${x.price?x.price+' 元':'价格待核'} · 风土 ${x.folk}
+      <br>${x.why}</div></li>`).join('');
+  document.querySelectorAll('#reco li').forEach(li=>li.addEventListener('click',()=>showDetail(li.dataset.id)));
+}
+document.getElementById('rerank').addEventListener('click',renderReco);
+document.getElementById('budget').addEventListener('change',renderReco);
+
+/* ---------------- 详情 / 文化面板 ---------------- */
+function showDetail(id){
+  const x=byId[id]; if(!x)return;
+  document.getElementById('tabDetail').click();
+  const tags=[`<span class="tag ok">${x.verified?'来源已核验':'待核验'}</span>`,
+              `<span class="tag">${x.coord_precision}</span>`,
+              ...x.flags.map(f=>`<span class="tag warn">${f}</span>`)];
+  document.getElementById('panelDetail').innerHTML=`
+    <div class="ttl">${x.name}</div>
+    <div class="mini" style="color:var(--chili)">${x.category} · ${x.town}</div>
+    <div class="tags">${tags.join('')}</div>
+    <div class="kv">
+      <b>详细地址</b><span>${x.address||'—'}</span>
+      <b>人均价格</b><span>${x.price?x.price+' 元（'+x.price_basis+'）':'价格缺失，按中位数估算并降权'}</span>
+      <b>口味特点</b><span>${x.taste_text||'—'}</span>
+      <b>本地风土</b><span>${x.folk_text||'—'}</span>
+      <b>来源编号</b><span>${x.source_ids.join('、')||'—'}</span>
+      <b>坐标</b><span>${x.lat?x.lat+', '+x.lng+'（GCJ-02）':'无点位'}</span>
+    </div>
+    <h3>口味轴</h3>
+    <div id="radar"></div>
+    <p class="mini">口味轴由透明关键词表从「口味特点」推导，非大模型自由打标。</p>`;
+  const ax=itemVec(x), mx=Math.max(1,...ax);
+  document.getElementById('radar').innerHTML=AXES.map((a,i)=>`
+    <div class="axis"><label>${LABELS[a]}</label>
+    <input type="range" min="0" max="5" value="${ax[i]}" disabled><span class="v">${ax[i]}</span></div>`).join('');
+  if(mapObj&&infoWin&&x.lat){
+    infoWin.setPosition(new TMap.LatLng(x.lat,x.lng));
+    infoWin.setContent(`<div style="font-size:12px;padding:4px 6px"><b>${x.name}</b><br>人均 ${x.price||'—'} 元 · ${x.town}</div>`);
+    infoWin.open(); mapObj.setCenter(new TMap.LatLng(x.lat,x.lng));
+  }
+}
+function renderCulture(){
+  document.getElementById('panelCulture').innerHTML=culture.map(c=>`
+    <div class="culture"><h4>${c.title}</h4><p>${c.text}</p>
+    <p class="mini" style="margin-top:5px">依据：${c.source}</p></div>`).join('')
+    + `<div class="culture" style="border-color:var(--chili)"><h4>为什么不给"必吃榜"</h4>
+       <p>${DATA.antiHype}</p></div>`;
+}
+document.getElementById('tabDetail').addEventListener('click',()=>{
+  document.getElementById('tabDetail').classList.add('on');document.getElementById('tabCulture').classList.remove('on');
+  document.getElementById('panelDetail').style.display='block';document.getElementById('panelCulture').style.display='none';});
+document.getElementById('tabCulture').addEventListener('click',()=>{
+  document.getElementById('tabCulture').classList.add('on');document.getElementById('tabDetail').classList.remove('on');
+  document.getElementById('panelDetail').style.display='none';document.getElementById('panelCulture').style.display='block';});
+
+/* ---------------- 路线与图例 ---------------- */
+document.getElementById('routes').innerHTML=routes.map((r,i)=>
+  `<button data-r="${i}" class="${i===0?'on':''}">${r.name}</button>`).join('');
+document.querySelectorAll('#routes button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#routes button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); activeRoute=+b.dataset.r;
+  document.getElementById('routeDesc').textContent=routes[activeRoute].desc;
+  drawRoutes();
+}));
+document.getElementById('routeDesc').textContent=routes[0].desc;
+activeRoute=0;
+document.getElementById('legend').innerHTML=[...new Set(items.map(x=>x.category))].map(c=>
+  `<span><i style="background:${COLORS[c]||'#888'}"></i>${c}</span>`).join('');
+document.getElementById('stats').innerHTML=DATA.stats.map(s=>
+  `<div class="stat"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
+document.getElementById('badgeCount').textContent=items.filter(x=>x.lat).length+' 个点位';
+document.getElementById('badgeBackend').textContent=DATA.backend;
+
+/* ---------------- 腾讯地图 GL JS ---------------- */
+function pinSVG(color){
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="34" viewBox="0 0 26 34">
+    <path d="M13 1C6.4 1 1 6.4 1 13c0 8.6 12 20 12 20s12-11.4 12-20C25 6.4 19.6 1 13 1z" fill="${color}" stroke="#fff" stroke-width="2"/>
+    <circle cx="13" cy="13" r="4.6" fill="#fff"/></svg>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(s);
+}
+function initTMap(){
+  if(typeof TMap==='undefined')return false;
+  try{
+    mapObj=new TMap.Map('map',{zoom:11,center:new TMap.LatLng(27.44,112.22)});
+    const styles={};
+    [...new Set(items.map(x=>x.category))].forEach((c,i)=>{
+      styles['s'+i]=new TMap.MarkerStyle({width:26,height:34,anchor:{x:13,y:34},src:pinSVG(COLORS[c]||'#888')});
+    });
+    const cats=[...new Set(items.map(x=>x.category))];
+    markerLayer=new TMap.MultiMarker({map:mapObj,styles,
+      geometries:items.filter(x=>x.lat).map(x=>({id:x.id,styleId:'s'+cats.indexOf(x.category),
+        position:new TMap.LatLng(x.lat,x.lng)}))});
+    markerLayer.on('click',e=>showDetail(e.geometry.id));
+    infoWin=new TMap.InfoWindow({map:mapObj,position:new TMap.LatLng(27.44,112.22),
+      content:'',offset:{x:0,y:-32}});
+    infoWin.close();
+    drawRoutes();
+    return true;
+  }catch(e){console.warn('TMap init failed',e);return false;}
+}
+function drawRoutes(){
+  if(!mapObj||typeof TMap==='undefined')return;
+  const r=routes[activeRoute];
+  if(lineLayer){lineLayer.setMap(null);lineLayer=null;}
+  const st=new TMap.PolylineStyle({color:r.color,width:5,borderWidth:1,borderColor:'#ffffff',lineCap:'round'});
+  const path=r.ids.map(id=>byId[id]).filter(x=>x&&x.lat).map(x=>new TMap.LatLng(x.lat,x.lng));
+  lineLayer=new TMap.MultiPolyline({map:mapObj,styles:{r:st},
+    geometries:[{id:'route',styleId:'r',paths:path}]});
+}
+
+/* ---------------- 离线示意图降级（无底图服务时仍可完整浏览） ---------------- */
+function initSchematic(){
+  const pts=items.filter(x=>x.lat);
+  const lats=pts.map(x=>x.lat),lngs=pts.map(x=>x.lng);
+  const la0=Math.min(...lats),la1=Math.max(...lats),lo0=Math.min(...lngs),lo1=Math.max(...lngs);
+  const P=(x)=>({x:60+(x.lng-lo0)/Math.max(lo1-lo0,.001)*880,
+                  y:60+(la1-x.lat)/Math.max(la1-la0,.001)*520});
+  const towns={};
+  pts.forEach(x=>{ (towns[x.town]=towns[x.town]||[]).push(P(x)); });
+  const townLabels=Object.entries(towns).map(([t,ps])=>{
+    const cx=ps.reduce((s,p)=>s+p.x,0)/ps.length,cy=ps.reduce((s,p)=>s+p.y,0)/ps.length;
+    return `<text x="${cx}" y="${cy-26}" font-size="13" fill="#9aa397" text-anchor="middle">${t}</text>`;}).join('');
+  const r=routes[activeRoute];
+  const line=r.ids.map(id=>byId[id]).filter(x=>x&&x.lat).map(P);
+  const poly=`<polyline points="${line.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="${r.color}"
+      stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round" opacity=".85"/>`;
+  const circles=pts.map(x=>{const p=P(x);return `<g data-id="${x.id}" style="cursor:pointer">
+      <circle cx="${p.x}" cy="${p.y}" r="${r.ids.includes(x.id)?10:6.5}" fill="${COLORS[x.category]||'#888'}"
+       stroke="#fff" stroke-width="2"><title>${x.name}</title></circle>
+      ${r.ids.includes(x.id)?`<text x="${p.x}" y="${p.y-15}" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">${r.ids.indexOf(x.id)+1}</text>`:''}
+      </g>`;}).join('');
+  document.getElementById('schematic').innerHTML=`<svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet">
+    <rect width="1000" height="640" fill="transparent"/>
+    <path d="M0 470 Q 250 420 460 500 T 1000 450 L1000 640 L0 640Z" fill="#e3ece4" opacity=".7"/>
+    <path d="M0 120 Q 300 180 520 110 T 1000 160" fill="none" stroke="#d9e4d8" stroke-width="18" opacity=".6"/>
+    ${townLabels}${poly}${circles}
+    <text x="980" y="620" font-size="11" fill="#9aa397" text-anchor="end">双峰县乡镇示意 · 非实测底图 · 点位按 GCJ-02 经纬度等比例投影</text>
+  </svg>`;
+  document.getElementById('schematic').style.display='block';
+  document.getElementById('map').style.display='none';
+  document.getElementById('mapNote').textContent='当前为离线示意模式（点位按真实 GCJ-02 经纬度投影）；在 WorkBuddy 预览中会自动切换为腾讯地图底图。';
+  document.querySelectorAll('#schematic g[data-id]').forEach(g=>
+    g.addEventListener('click',()=>{showDetail(g.dataset.id);initSchematic();}));
+}
+
+renderReco(); renderCulture();
+const ok=initTMap();
+if(!ok)initSchematic();
+if(typeof TMap!=='undefined'){
+  document.querySelectorAll('#routes button').forEach(b=>b.addEventListener('click',()=>{
+    if(!ok)initSchematic();}));
+}
+showDetail(DATA.reco[0]&&DATA.reco[0].id||items[0].id);
+</script>
+</body>
+</html>
