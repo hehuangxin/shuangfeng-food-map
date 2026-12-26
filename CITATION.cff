@@ -8,7 +8,7 @@ year: 2026
 version: 0.1.0
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
-repository-code: "https://github.com/your-account/shuangfeng-food-map"
+repository-code: "https://github.com/hehuangxin/shuangfeng-food-map"
 abstract: >-
   面向湖南省娄底市双峰县的县域美食推荐开源项目：包含清洗核验脱敏后的 27 条美食/特产/集市/文化地标数据集，
   基于 Qwen2.5 与 BGE（含离线降级后端）的口味向量匹配与性价比打分、腾讯地图 GL JS 可视化美食地图与三条游览路线、

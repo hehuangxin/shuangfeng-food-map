@@ -5,6 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](#许可证)
 [![Data](https://img.shields.io/badge/data-CC%20BY--NC--SA%204.0-green.svg)](#许可证)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-hehuangxin%2Fshuangfeng--food--map-blue?logo=github)](https://github.com/hehuangxin/shuangfeng-food-map)
 
 ## 这个仓库做了什么
 
@@ -20,7 +21,7 @@
 ## 快速开始
 
 ```bash
-git clone <your-fork-url> && cd shuangfeng-food-map
+git clone https://github.com/hehuangxin/shuangfeng-food-map.git && cd shuangfeng-food-map
 pip install -r requirements.txt
 
 python -m src.cli clean-data     # 32 条原始 → 27 条入库（3 隔离 / 2 合并 / 5 处脱敏）
